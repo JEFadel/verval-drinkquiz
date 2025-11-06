@@ -1,0 +1,75 @@
+<div class="quiz-container">
+    @if (!quizStarted) {
+    <div class="welcome-screen">
+        <h1>Quiz: Descubra Seu Drink Ideal</h1>
+        <p class="subtitle">Responda algumas perguntas e descubra qual drink combina perfeitamente com você!</p>
+
+        @if (questions.length > 0) {
+        <div class="info-box">
+            <p><strong>Total de perguntas:</strong> {{ questions.length }}</p>
+        </div>
+        <button (click)="startQuiz()" class="btn btn-start">
+            <lucide-icon [img]="Play" [size]="20"></lucide-icon>
+            <span>Começar Quiz</span>
+        </button>
+        } @else {
+        <div class="warning-box">
+            <lucide-icon [img]="AlertCircle" [size]="24"></lucide-icon>
+            <p>Nenhuma pergunta cadastrada ainda.</p>
+            <p>Acesse a área de administração para adicionar perguntas.</p>
+        </div>
+        }
+    </div>
+    }
+
+    @if (quizStarted && !quizCompleted) {
+    <div class="quiz-active">
+        <div class="progress-container">
+            <div class="progress-bar" [style.width.%]="progress"></div>
+            <span class="progress-text">{{ currentQuestionIndex + 1 }} / {{ questions.length }}</span>
+        </div>
+
+        @if (currentQuestion) {
+        <div class="question-container">
+            <h2 class="question-text">{{ currentQuestion.text }}</h2>
+
+            <div class="answers-container">
+                @for (answer of currentQuestion.answers; track answer.id) {
+                <button (click)="selectAnswer(answer.id, answer.drinkCategory)" class="answer-button">
+                    <span class="answer-text">{{ answer.text }}</span>
+                    <lucide-icon [img]="ChevronRight" [size]="20" class="answer-icon"></lucide-icon>
+                </button>
+                }
+            </div>
+        </div>
+        }
+    </div>
+    }
+
+    @if (quizCompleted && result) {
+    <div class="result-screen">
+        <div class="result-card">
+            <lucide-icon [img]="Trophy" [size]="48" class="trophy-icon"></lucide-icon>
+            <h1 class="result-title">Seu Drink Ideal é:</h1>
+
+            <div class="drink-image-container">
+                <img [src]="getDrinkImage(result.drinkName)" [alt]="result.drinkName" class="drink-image"
+                    (error)="$any($event.target).src='https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=400&h=400&fit=crop'">
+            </div>
+
+            <div class="drink-name">{{ result.drinkName }}</div>
+            <div class="drink-description">{{ result.description }}</div>
+            <div class="drink-category">
+                <span class="category-badge">{{ result.category }}</span>
+            </div>
+
+            <div class="result-actions">
+                <button (click)="restartQuiz()" class="btn btn-restart">
+                    <lucide-icon [img]="RotateCcw" [size]="20"></lucide-icon>
+                    <span>Fazer Novamente</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    }
+</div>

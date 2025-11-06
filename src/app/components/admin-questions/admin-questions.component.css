@@ -1,0 +1,244 @@
+.admin-container {
+    width: 1000px;
+    margin: 0 auto;
+
+    padding: 22px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+h1 {
+    color: #fdf4ff;
+    margin-bottom: 32px;
+    text-align: center;
+    text-shadow: 0 2px 6px rgba(168, 85, 247, 0.4);
+    font-size: 2.6em;
+    font-weight: 700;
+}
+
+h2 {
+    color: #f3e8ff;
+    margin: 22px 0;
+    border-bottom: 2px solid #db2777;
+    padding-bottom: 12px;
+    font-size: 1.85em;
+    font-weight: 600;
+}
+
+h3 {
+    color: #fdf4ff;
+    font-size: 1.35em;
+    font-weight: 600;
+}
+
+.form-section {
+    background: rgba(61, 28, 61, 0.8);
+    padding: 28px;
+    border-radius: 10px;
+    margin-bottom: 32px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(219, 39, 119, 0.4);
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #f3e8ff;
+}
+
+.form-control {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid rgba(219, 39, 119, 0.5);
+    border-radius: 5px;
+    font-size: 14px;
+    box-sizing: border-box;
+    background: rgba(88, 28, 135, 0.4);
+    color: #f3e8ff;
+}
+
+.form-control::placeholder {
+    color: #e9d5ff;
+    opacity: 1;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #db2777;
+    box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.25);
+    background: rgba(88, 28, 135, 0.6);
+}
+
+.answers-section {
+    margin: 20px 0;
+}
+
+.answer-group {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    align-items: center;
+}
+
+.answer-input {
+    flex: 2;
+}
+
+.form-select {
+    flex: 1;
+    padding: 11px;
+    border: 1px solid rgba(219, 39, 119, 0.5);
+    border-radius: 5px;
+    font-size: 14px;
+    background: rgba(88, 28, 135, 0.4);
+    color: #f3e8ff;
+    cursor: pointer;
+}
+
+.form-select option {
+    background: #3d1c3d;
+    color: #f3e8ff;
+}
+
+.form-select:focus {
+    outline: none;
+    border-color: #db2777;
+    box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.25);
+}
+
+.btn {
+    padding: 11px 22px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    justify-content: center;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #db2777 0%, #a855f7 100%);
+    color: white;
+    box-shadow: 0 2px 10px rgba(219, 39, 119, 0.5);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 4px 14px rgba(219, 39, 119, 0.7);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: #64748b;
+    color: white;
+    margin-top: 10px;
+}
+
+.btn-secondary:hover {
+    background: #475569;
+}
+
+.btn-outline {
+    background: transparent;
+    color: #db2777;
+    border: 1px solid #db2777;
+}
+
+.btn-outline:hover {
+    background: rgba(219, 39, 119, 0.15);
+    color: #f472b6;
+}
+
+.btn-danger {
+    background: transparent;
+    color: #dc2626;
+    border: 2px solid #dc2626;
+}
+
+.btn-danger:hover {
+    background: rgba(220, 38, 38, 0.15);
+    color: #ef4444;
+    border-color: #ef4444;
+    transform: translateY(-1px);
+}
+
+.btn-sm {
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.questions-list {
+    margin-top: 32px;
+}
+
+.empty-message {
+    text-align: center;
+    color: #e9d5ff;
+    font-style: italic;
+    padding: 22px;
+    font-size: 1.12em;
+}
+
+.question-card {
+    background: rgba(61, 28, 61, 0.8);
+    border: 1px solid rgba(219, 39, 119, 0.4);
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.question-header h3 {
+    margin: 0;
+    color: #fdf4ff;
+    flex: 1;
+    font-size: 1.22em;
+}
+
+.answers-list {
+    padding-left: 22px;
+}
+
+.answer-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 14px;
+    margin: 6px 0;
+    background: rgba(88, 28, 135, 0.5);
+    border-radius: 5px;
+}
+
+.answer-text {
+    color: #f3e8ff;
+    font-size: 1em;
+    font-weight: 500;
+}
+
+.answer-category {
+    background: #db2777;
+    color: white;
+    padding: 3px 12px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 600;
+}

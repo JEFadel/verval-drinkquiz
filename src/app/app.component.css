@@ -1,0 +1,120 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.app-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #4a1942 0%, #7c1d6f 50%, #3d1c3d 100%);
+}
+
+.app-header {
+    background: rgba(30, 10, 25, 0.95);
+    padding: 8px 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    border-bottom: 1px solid rgba(219, 39, 119, 0.4);
+}
+
+.app-header h1 {
+    color: #fdf4ff;
+    margin-bottom: 8px;
+    font-size: 1.4em;
+    text-shadow: 0 2px 6px rgba(168, 85, 247, 0.4);
+    font-weight: 700;
+}
+
+.navigation {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 8px;
+}
+
+.nav-button {
+    padding: 8px 20px;
+    border: 2px solid #db2777;
+    background: rgba(74, 25, 66, 0.8);
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 600;
+    transition: all 0.3s;
+    color: #fdf4ff;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav-button lucide-icon {
+    display: flex;
+    align-items: center;
+}
+
+.nav-button:hover {
+    background: rgba(219, 39, 119, 0.3);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(219, 39, 119, 0.5);
+}
+
+.nav-button.active {
+    background: linear-gradient(135deg, #db2777 0%, #a855f7 100%);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(219, 39, 119, 0.6);
+}
+
+.app-main {
+    flex: 1;
+    padding: 6px;
+    background: rgba(30, 10, 25, 0.5);
+    margin: 6px;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.app-footer {
+    background: rgba(30, 10, 25, 0.9);
+    color: #e9d5ff;
+    padding: 18px;
+    text-align: center;
+    font-size: 1em;
+    border-top: 1px solid rgba(219, 39, 119, 0.4);
+}
+
+.by-jef {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-weight: 600;
+    color: #f9a8d4;
+    margin-top: 8px;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 600px) {
+    .app-header h1 {
+        font-size: 1.5em;
+    }
+
+    .navigation {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .nav-button {
+        width: 100%;
+    }
+
+    .app-main {
+        margin: 10px;
+        padding: 15px;
+    }
+}

@@ -1,0 +1,81 @@
+<div class="admin-container">
+    <h1>Administração de Perguntas</h1>
+
+    <div class="form-section">
+        <h2>Adicionar Nova Pergunta</h2>
+
+        <div class="form-group">
+            <label for="questionText">Texto da Pergunta:</label>
+            <input type="text" id="questionText" [(ngModel)]="newQuestion"
+                placeholder="Ex: Qual é o seu sabor preferido?" class="form-control">
+        </div>
+
+        <div class="answers-section">
+            <h3>Alternativas:</h3>
+
+            @for (answer of newAnswers; track $index) {
+            <div class="answer-group">
+                <input type="text" [(ngModel)]="answer.text" placeholder="Texto da alternativa"
+                    class="form-control answer-input">
+
+                <select [(ngModel)]="answer.drinkCategory" class="form-select">
+                    @for (category of drinkCategories; track category) {
+                    <option [value]="category">{{ category }}</option>
+                    }
+                </select>
+
+                @if (newAnswers.length > 2) {
+                <button (click)="removeAnswerField($index)" class="btn btn-danger btn-sm">
+                    <lucide-icon [img]="X" [size]="14"></lucide-icon>
+                    <span>Remover</span>
+                </button>
+                }
+            </div>
+            }
+
+            <button (click)="addAnswerField()" class="btn btn-secondary">
+                <lucide-icon [img]="Plus" [size]="18"></lucide-icon>
+                <span>Adicionar Alternativa</span>
+            </button>
+        </div>
+
+        <div class="form-actions">
+            <button (click)="saveQuestion()" class="btn btn-primary">
+                <lucide-icon [img]="Save" [size]="18"></lucide-icon>
+                <span>Salvar Pergunta</span>
+            </button>
+            <button (click)="resetForm()" class="btn btn-outline">
+                <lucide-icon [img]="RotateCcw" [size]="18"></lucide-icon>
+                <span>Limpar</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="questions-list">
+        <h2>Perguntas Cadastradas ({{ questions.length }})</h2>
+
+        @if (questions.length === 0) {
+        <p class="empty-message">Nenhuma pergunta cadastrada ainda.</p>
+        } @else {
+        @for (question of questions; track question.id) {
+        <div class="question-card">
+            <div class="question-header">
+                <h3>{{ question.text }}</h3>
+                <button (click)="deleteQuestion(question.id)" class="btn btn-danger btn-sm">
+                    <lucide-icon [img]="Trash2" [size]="14"></lucide-icon>
+                    <span>Excluir</span>
+                </button>
+            </div>
+            <div class="answers-list">
+                @for (answer of question.answers; track answer.id) {
+                <div class="answer-item">
+                    <span class="answer-text">{{ answer.text }}</span>
+                    <span class="answer-category">{{ answer.drinkCategory }}</span>
+                </div>
+                }
+            </div>
+        </div>
+        }
+        }
+    </div>
+</div>
